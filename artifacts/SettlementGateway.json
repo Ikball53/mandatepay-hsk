@@ -1,0 +1,429 @@
+{
+  "contractName": "SettlementGateway",
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "payer",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "newNonce",
+          "type": "uint256"
+        }
+      ],
+      "name": "NonceInvalidated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "mandateId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "payer",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "payee",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "token",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "memoHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "Settled",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "DOMAIN_SEPARATOR",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "MANDATE_TYPEHASH",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "NAME",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "VERSION",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "address",
+              "name": "payer",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "payee",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "token",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "amount",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "nonce",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "expiry",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "memoHash",
+              "type": "bytes32"
+            }
+          ],
+          "internalType": "struct SettlementGateway.Mandate",
+          "name": "m",
+          "type": "tuple"
+        }
+      ],
+      "name": "hashMandate",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "invalidateNonce",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "address",
+              "name": "payer",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "payee",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "token",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "amount",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "nonce",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "expiry",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "memoHash",
+              "type": "bytes32"
+            }
+          ],
+          "internalType": "struct SettlementGateway.Mandate",
+          "name": "m",
+          "type": "tuple"
+        }
+      ],
+      "name": "mandateId",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "nonces",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "address",
+              "name": "payer",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "payee",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "token",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "amount",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "nonce",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "expiry",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "memoHash",
+              "type": "bytes32"
+            }
+          ],
+          "internalType": "struct SettlementGateway.Mandate",
+          "name": "m",
+          "type": "tuple"
+        },
+        {
+          "internalType": "bytes",
+          "name": "sig",
+          "type": "bytes"
+        }
+      ],
+      "name": "recoverSigner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "address",
+              "name": "payer",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "payee",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "token",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "amount",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "nonce",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "expiry",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "memoHash",
+              "type": "bytes32"
+            }
+          ],
+          "internalType": "struct SettlementGateway.Mandate",
+          "name": "m",
+          "type": "tuple"
+        },
+        {
+          "internalType": "bytes",
+          "name": "sig",
+          "type": "bytes"
+        }
+      ],
+      "name": "settle",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "id",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "settlements",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "payer",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "payee",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "token",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "timestamp",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "memoHash",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x60a060405234801561001057600080fd5b5060408051808201825260128152714d616e64617465506179204761746577617960701b6020918201528151808301835260018152603160f81b9082015281517f8b73c3c69bb8fe3d512ecc4cf759cc79239f7b179b0ffacaa9a75d522b39400f918101919091527f7ba3e281fdf27ef6c9ed90768f47d403f6d95090d3855a44ff64a901fcaab516918101919091527fc89efdaa54c0f20c7adf612882df0950f5a951637e0307cdcb4c672f298b8bc660608201524660808201523060a082015260c00160408051601f198184030181529190528051602090910120608052608051610f52610112600039600081816101780152610c6c0152610f526000f3fe60806040526004361061009c5760003560e01c806379c2acf91161006457806379c2acf9146101e55780637ecebe001461020557806380498d9614610232578063a3f4df7e1461026a578063bf66032d146102b5578063ffa1ad74146102d557600080fd5b806301bc95e2146100a157806326b1533b146101455780633644e515146101665780634d39c4811461019a5780635a57b46f146101ce575b600080fd5b3480156100ad57600080fd5b506101026100bc366004610d81565b60016020819052600091825260409091208054918101546002820154600383015460048401546005909401546001600160a01b0395861695938416949390921692909186565b604080516001600160a01b039788168152958716602087015293909516928401929092526060830152608082015260a081019190915260c0015b60405180910390f35b610158610153366004610db2565b610302565b60405190815260200161013c565b34801561017257600080fd5b506101587f000000000000000000000000000000000000000000000000000000000000000081565b3480156101a657600080fd5b506101587fa278b7ca36fca9b57311112f8c4fcc2372e98864ebaadf4ac5b73b750614ae5781565b3480156101da57600080fd5b506101e3610975565b005b3480156101f157600080fd5b50610158610200366004610e39565b6109d9565b34801561021157600080fd5b50610158610220366004610e5c565b60006020819052908152604090205481565b34801561023e57600080fd5b5061025261024d366004610db2565b610a7d565b6040516001600160a01b03909116815260200161013c565b34801561027657600080fd5b506102a8604051806040016040528060128152602001714d616e64617465506179204761746577617960701b81525081565b60405161013c9190610e85565b3480156102c157600080fd5b506101586102d0366004610e39565b610c68565b3480156102e157600080fd5b506102a8604051806040016040528060018152602001603160f81b81525081565b60008360a0013542111561034f5760405162461bcd60e51b815260206004820152600f60248201526e1b585b99185d1948195e1c1a5c9959608a1b60448201526064015b60405180910390fd5b60008061035f6020870187610e5c565b6001600160a01b03166001600160a01b03168152602001908152602001600020548460800135146103be5760405162461bcd60e51b8152602060048201526009602482015268626164206e6f6e636560b81b6044820152606401610346565b60006103cd6020860186610e5c565b6001600160a01b0316141580156103fd575060006103f16040860160208701610e5c565b6001600160a01b031614155b6104385760405162461bcd60e51b815260206004820152600c60248201526b7a65726f206164647265737360a01b6044820152606401610346565b600084606001351161047a5760405162461bcd60e51b815260206004820152600b60248201526a1e995c9bc8185b5bdd5b9d60aa1b6044820152606401610346565b6104876020850185610e5c565b6001600160a01b031661049b858585610a7d565b6001600160a01b0316146104e15760405162461bcd60e51b815260206004820152600d60248201526c626164207369676e617475726560981b6044820152606401610346565b6000806104f16020870187610e5c565b6001600160a01b031681526020810191909152604001600090812080549161051883610ed3565b9190505550610526846109d9565b6000818152600160205260409020600401549091501561057a5760405162461bcd60e51b815260206004820152600f60248201526e185b1c9958591e481cd95d1d1b1959608a1b6044820152606401610346565b600061058c6060860160408701610e5c565b6001600160a01b03160361069557836060013534146105e25760405162461bcd60e51b815260206004820152601260248201527177726f6e67206e61746976652076616c756560701b6044820152606401610346565b60006105f46040860160208701610e5c565b6001600160a01b0316856060013560405160006040518083038185875af1925050503d8060008114610642576040519150601f19603f3d011682016040523d82523d6000602084013e610647565b606091505b505090508061068f5760405162461bcd60e51b81526020600482015260146024820152731b985d1a5d99481c185e5bdd5d0819985a5b195960621b6044820152606401610346565b506107e5565b34156106ed5760405162461bcd60e51b815260206004820152602160248201527f6e6f206e61746976652076616c756520666f7220746f6b656e206d616e6461746044820152606560f81b6064820152608401610346565b6106fd6060850160408601610e5c565b6001600160a01b03166323b872dd6107186020870187610e5c565b6107286040880160208901610e5c565b6040516001600160e01b031960e085901b1681526001600160a01b03928316600482015291166024820152606087013560448201526064016020604051808303816000875af115801561077f573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906107a39190610efa565b6107e55760405162461bcd60e51b81526020600482015260136024820152721d1c985b9cd9995c919c9bdb4819985a5b1959606a1b6044820152606401610346565b6040805160c08101909152806107fe6020870187610e5c565b6001600160a01b0316815260200185602001602081019061081f9190610e5c565b6001600160a01b0316815260200161083d6060870160408801610e5c565b6001600160a01b0390811682526060808801356020808501919091524260408086019190915260c08a0135948301949094526000868152600180835290859020865181549086166001600160a01b03199182161782558784015192820180549387169382169390931790925586860151600282018054919096169216919091179093559084015160038301556080840151600483015560a0909301516005909101556108ee91908601908601610e5c565b6001600160a01b03166109046020860186610e5c565b6001600160a01b0316827f414a2c95616c9c998cf27641378370e66a5c4a032fb296f1dc10b4b356b73e9061093f6060890160408a01610e5c565b604080516001600160a01b0392909216825260608a810135602084015260c08b0135838301529051918290030190a49392505050565b33600090815260208190526040812080549161099083610ed3565b909155505033600081815260208181526040918290205491519182527f1800cd2301fbc20790ed94f3d55a28ef2306a9c31cd3c72b5b71b6e4cf5c6241910160405180910390a2565b60006109e86020830183610e5c565b6109f86040840160208501610e5c565b610a086060850160408601610e5c565b604080516001600160a01b0394851660208201529284169083015290911660608083019190915283013560808083019190915283013560a08083019190915283013560c08083019190915283013560e0820152610100015b604051602081830303815290604052805190602001209050919050565b600060418214610ac05760405162461bcd60e51b815260206004820152600e60248201526d0c4c2c840e6d2ce40d8cadccee8d60931b6044820152606401610346565b600083838080601f01602080910402602001604051908101604052809392919081815260200183838082843760009201829052506020850151604086015160608701519697509095909450901a915050601b811480610b2257508060ff16601c145b610b565760405162461bcd60e51b81526020600482015260056024820152643130b2103b60d91b6044820152606401610346565b7f7fffffffffffffffffffffffffffffff5d576e7357a4501ddfe92f46681b20a0821115610bb45760405162461bcd60e51b815260206004820152600b60248201526a6d616c6c6561626c65207360a81b6044820152606401610346565b60006001610bc18a610c68565b6040805160008152602081018083529290925260ff851690820152606081018690526080810185905260a0016020604051602081039080840390855afa158015610c0f573d6000803e3d6000fd5b5050604051601f1901519150506001600160a01b038116610c5c5760405162461bcd60e51b81526020600482015260076024820152666261642073696760c81b6044820152606401610346565b98975050505050505050565b60007f00000000000000000000000000000000000000000000000000000000000000007fa278b7ca36fca9b57311112f8c4fcc2372e98864ebaadf4ac5b73b750614ae57610cb96020850185610e5c565b610cc96040860160208701610e5c565b610cd96060870160408801610e5c565b866060013587608001358860a001358960c00135604051602001610d449897969594939291909788526001600160a01b0396871660208901529486166040880152929094166060860152608085015260a084019290925260c083019190915260e08201526101000190565b60405160208183030381529060405280519060200120604051602001610a6092919061190160f01b81526002810192909252602282015260420190565b600060208284031215610d9357600080fd5b5035919050565b600060e08284031215610dac57600080fd5b50919050565b60008060006101008486031215610dc857600080fd5b610dd28585610d9a565b925060e084013567ffffffffffffffff811115610dee57600080fd5b8401601f81018613610dff57600080fd5b803567ffffffffffffffff811115610e1657600080fd5b866020828401011115610e2857600080fd5b939660209190910195509293505050565b600060e08284031215610e4b57600080fd5b610e558383610d9a565b9392505050565b600060208284031215610e6e57600080fd5b81356001600160a01b0381168114610e5557600080fd5b602081526000825180602084015260005b81811015610eb35760208186018101516040868401015201610e96565b506000604082850101526040601f19601f83011684010191505092915050565b600060018201610ef357634e487b7160e01b600052601160045260246000fd5b5060010190565b600060208284031215610f0c57600080fd5b81518015158114610e5557600080fdfea26469706673582212200909ba64b5ca3d074b1b058dd62751ccb20dfdd991c58d03a3b1dfcff31c22e864736f6c63430008270033"
+}
