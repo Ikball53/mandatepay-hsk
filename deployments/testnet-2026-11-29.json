@@ -1,0 +1,46 @@
+{
+  "network": "HSK testnet",
+  "chainId": 133,
+  "rpc": "https://testnet.hsk.xyz",
+  "explorer": "https://testnet-explorer.hskchain.net",
+  "deployer": "0xaD2B81ba9Ed6553Eca316e08D1a3427Ab852BcEd",
+  "deployedAt": "2026-11-29T17:37:00+07:00",
+  "faucetTx": "0xcbe4c5bc607aa063f25bc5a8dfb5c6f720b72f1798f62892ad0ad579a20bc2a7",
+  "contracts": {
+    "MockUSDC": {
+      "address": "0x6d2cCfa58B12EF03960B8C857CA3Dfec04b3e7c1",
+      "deployTx": "0xbdbb103c12e83fc2803d46756a95ab4cc694c411556c62d54133e7e2e898037e",
+      "gasUsed": 443651
+    },
+    "SettlementGateway": {
+      "address": "0xe5698bd3425F3a61cb1056E8c9D396fD32303977",
+      "deployTx": "0x5aeb7c4cda8872c5aa98a25f404f51a0c7087a2c7cb1d2d5e2400ab8d937f51b",
+      "gasUsed": 904164
+    },
+    "AgentDirectory": {
+      "address": "0xFB79Fa608869dEb85AbbA30e66DB580b7e23FDef",
+      "deployTx": "0x35a0bebd889d53b4d32b9efe6ad74d6033382a748043babf8366f4ed07d32bde",
+      "gasUsed": 954330
+    }
+  },
+  "seedTxs": [
+    "0xf0187bbf134f680cec7589191287df3ef4a4c207d8be8f4083171d219af11159",
+    "0x19cd1e081fe4b4215ba91127ca7045bc538f5419d10a8640d5fbef3f103cf753",
+    "0x2f31509ad3a8da91053552a609cc787d2e377982b57d234a572a98236a9769dc"
+  ],
+  "mintTx": "0x0d164df884c2a75bc44e9cfaf13347b676fbf279a9a54788badfe32e44a10b81",
+  "approveTx": "0x5e45cad54deb28be9d6f8767b44fef9cd7253acd926fa17e0bb6deebb0a51692",
+  "demoSettlement": {
+    "mandateId": "0x6fd9bd6f622a4236be16b60cfa374b5a22b2ad7b4fa47a4f6e6519e192be8715",
+    "tx": "0x0908cbd9a2cf8d86e433ce30aa909bda216646c87898bf57845b80a5b9279b9c",
+    "blockNumber": 36381002,
+    "status": 1,
+    "gasUsed": 205588,
+    "amount": "2000000",
+    "token": "0x6d2cCfa58B12EF03960B8C857CA3Dfec04b3e7c1",
+    "hspOrder": "order_mx1pgjey_787825",
+    "hspStatus": "confirmed"
+  },
+  "gasSpentTotalHSK": "0.003368676454282061",
+  "deployerBalanceAfterHSK": "0.096631323545717939"
+}
