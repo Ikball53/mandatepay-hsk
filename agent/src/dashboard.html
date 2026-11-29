@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MandatePay — A2A Settlement on HSK Chain</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 24px; background: #0f1115; color: #e8eaf0; }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .sub { color: #9aa3b2; margin: 0 0 20px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .card { background: #1a1d24; border: 1px solid #2a2f3a; border-radius: 12px; padding: 14px; }
+  .card .label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #9aa3b2; }
+  .card .value { font-size: 18px; margin-top: 4px; word-break: break-all; }
+  .card .value small { font-size: 12px; color: #9aa3b2; }
+  .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #2c3a2e; color: #9ed6a5; }
+  .badge.sim { background: #3a3226; color: #e8c87a; }
+  h2 { font-size: 18px; margin: 24px 0 10px; }
+  .agents { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .agent { background: #1a1d24; border: 1px solid #2a2f3a; border-radius: 12px; padding: 16px; }
+  .agent h3 { margin: 0 0 6px; font-size: 17px; }
+  .agent p { margin: 0 0 10px; color: #b9c0cd; font-size: 14px; line-height: 1.45; }
+  .price { font-size: 20px; font-weight: 700; }
+  .price small { font-size: 12px; color: #9aa3b2; font-weight: 400; }
+  button { margin-top: 12px; width: 100%; padding: 10px; border: 0; border-radius: 8px; background: #6c5ce7; color: #fff; font-size: 15px; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: wait; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #2a2f3a; vertical-align: top; }
+  td.mono, .mono { font-family: ui-monospace, monospace; font-size: 12px; word-break: break-all; }
+  #msg { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #1a1d24; border: 1px solid #2a2f3a; display: none; white-space: pre-wrap; font-size: 13px; }
+  .foot { color: #9aa3b2; font-size: 12px; margin-top: 28px; line-height: 1.6; }
+  a { color: #8ea2ff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>MandatePay</h1>
+  <p class="sub">Pay-per-task agent-to-agent settlement on HSK Chain · Track 2: Agent Payments &amp; A2A Settlement · HSK Chain Horizon Hackathon</p>
+
+  <div class="cards" id="status"></div>
+
+  <h2>Seller agents <span style="font-weight:400;color:#9aa3b2;font-size:13px">— discovered on-chain via AgentDirectory</span></h2>
+  <div class="agents" id="agents"></div>
+  <div id="msg"></div>
+
+  <h2>Settlements <span style="font-weight:400;color:#9aa3b2;font-size:13px">— every payment is an on-chain receipt</span></h2>
+  <div class="card"><table>
+    <thead><tr><th>Amount</th><th>Payer → Payee</th><th>Mandate / Tx</th></tr></thead>
+    <tbody id="settlements"><tr><td colspan="3">No settlements yet — buy a task above.</td></tr></tbody>
+  </table></div>
+
+  <p class="foot">
+    How it works: buyer picks a service → HSP <span class="mono">create_order</span> returns payment terms (Cart Mandate)
+    → <span class="mono">prepare_payment</span> locks the exact quote → buyer signs an EIP-712 Payment Mandate
+    → <span class="mono">finalize_payment</span> → <span class="mono">submit_payment</span> → SettlementGateway verifies the
+    signature, checks expiry + nonce, and settles on-chain. Mandates are single-use, expirable, and cancellable
+    (<span class="mono">invalidateNonce</span>). HSP live mode talks to the official MCP server
+    (<span class="mono">https://mcp-qa.hashkeymerchant.com/</span>); this demo runs in sim mode with <b>real</b> on-chain settlement.
+  </p>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const short = (a) => a ? a.slice(0, 6) + "…" + a.slice(-4) : "";
+async function api(path, opts) {
+  const r = await fetch(path, opts);
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+async function refresh() {
+  const s = await api("/api/status");
+  $("status").innerHTML = `
+    <div class="card"><div class="label">Network</div><div class="value">HSK Chain <small>chain ${s.chainId} · ${s.mode}</small></div></div>
+    <div class="card"><div class="label">HSP mode</div><div class="value"><span class="badge ${s.hspMode === "live" ? "" : "sim"}">${s.hspMode === "live" ? "LIVE GATEWAY" : "SIMULATED GATEWAY"}</span><br><small>on-chain settlement is real either way</small></div></div>
+    <div class="card"><div class="label">Buyer balance</div><div class="value">${s.buyerMusdc} <small>mUSDC</small></div></div>
+    <div class="card"><div class="label">Buyer nonce</div><div class="value">${s.buyerNonce} <small>next mandate</small></div></div>
+    <div class="card"><div class="label">SettlementGateway</div><div class="value mono">${short(s.addresses.gateway)}</div></div>
+    <div class="card"><div class="label">AgentDirectory</div><div class="value mono">${short(s.addresses.directory)}</div></div>`;
+  const agents = await api("/api/agents");
+  $("agents").innerHTML = agents.map((a) => `
+    <div class="agent">
+      <h3>${a.name}</h3><p>${a.service}</p>
+      <div class="price">${a.priceDisplay} <small>per task · payee ${short(a.payee)}</small></div>
+      <div class="mono" style="color:#9aa3b2;margin-top:6px">${a.endpoint}</div>
+      <button data-agent="${a.id}" ${a.active ? "" : "disabled"}>Buy task — pay with signed mandate</button>
+    </div>`).join("");
+  document.querySelectorAll("button[data-agent]").forEach((b) => b.onclick = () => buy(Number(b.dataset.agent), b));
+  const st = await api("/api/settlements");
+  $("settlements").innerHTML = st.length ? st.map((x) => `
+    <tr><td><b>${x.amountDisplay}</b></td><td class="mono">${short(x.payer)} → ${short(x.payee)}</td>
+    <td class="mono">mandate ${short(x.mandateId)}<br>tx ${short(x.txHash)}</td></tr>`).join("")
+    : `<tr><td colspan="3">No settlements yet — buy a task above.</td></tr>`;
+}
+async function buy(agentId, btn) {
+  btn.disabled = true;
+  const msg = $("msg");
+  msg.style.display = "block";
+  msg.textContent = "Creating HSP order → locking quote → signing mandate → settling on-chain…";
+  try {
+    const r = await api("/api/buy", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ agentId }) });
+    msg.textContent = `Paid ${r.amount} base units via mandate ${r.mandateId}\nHSP ${r.status} · tx ${r.txHash}\n${r.simulatedGateway ? "(HSP gateway simulated — settlement itself is a real on-chain tx)" : "(settled via live HSP gateway)"}`;
+    await refresh();
+  } catch (e) {
+    msg.textContent = "Failed: " + e.message;
+  } finally { btn.disabled = false; }
+}
+refresh().catch((e) => { $("msg").style.display = "block"; $("msg").textContent = "Failed to load: " + e.message; });
+setInterval(refresh, 15000);
+</script>
+</body>
+</html>
